@@ -1,0 +1,188 @@
+# requirements.txt
+# Run: pip install -r requirements.txt
+
+discord.py==2.3.2
+python-dotenv==1.0.0
+openpyxl==3.11.0
+
+# Optional for development
+# pylint==3.0.0
+# black==23.11.0
+
+
+====== QUICK REFERENCE ======
+
+## File Structure Overview
+
+config.py
+  - COMMUNITIES = list of communities
+  - TIMEZONES = list of timezones
+  - DIVISIONS = crit level ranges for divisions
+  - HEROES = available heroes
+  - CARDS = available cards
+  - HEROIC_ITEMS = hero-specific heroic items
+  - ITEMS = weapons, armor, amulets
+  - RARITY_MAX_LEVELS = max levels for each rarity
+
+database.py
+  - init_db() - Initialize database
+  - get_connection() - Get DB connection
+  - get_participant(user_id, guild_id) - Fetch participant
+  - get_approved_participants(guild_id) - List approved participants
+  - insert_participant() - Add new participant
+  - update_participant_division() - Change division
+  - insert_match() - Add match
+  - get_matches_by_division() - List matches
+  - update_match_winner() - Report match result
+
+utils.py
+  - add_role_to_member(member, role_name) - Add role
+  - remove_role_from_member(member, role_name) - Remove role
+  - update_division_channel_count() - Update channel name with counts
+  - get_division_from_crit(crit_level) - Auto-assign division
+  - get_division_abbreviation() - LW, CW, MW, HW, SHW
+  - get_community_abbreviation() - RBS, EMP
+  - add_users_to_thread() - Add users to thread
+  - send_to_results_channel() - Send embed to results channel
+
+views.py
+  - RegistrationTypeView - Main registration buttons
+  - SpectatorApprovalView - Approve spectators
+  - JudgeApprovalView - Approve judges
+  - TimezoneSelectView - Timezone selection
+  - CommunitySelectView - Community selection
+  - HeroSelectView - Hero selection
+  - HeroLevelView - Hero level selection
+
+registration_modals.py
+  - SpectatorModal - Spectator registration form
+  - JudgeModal - Judge application form
+  - ParticipantModal1 - Step 1: Basic info
+  - registration_data = {} - Temp storage during registration
+
+participant_flow.py
+  - CardSelectView - Card selection (paginated)
+  - CardLevelView - Card level with reincarnation
+  - HeroicItemSelectView - Heroic item selection
+  - ItemSelectView - Weapon/armor/amulet selection
+  - ItemRarityView - Item rarity selection
+  - ItemLevelView - Item level selection
+
+approval_views.py
+  - ConfirmationView - Confirm/cancel registration
+  - ParticipantApprovalView - Approve participant registrations
+  - OverrideConfirmView - Override previous action
+  - DivisionManagementView - Switch divisions
+
+commands.py
+  - TournamentCommands cog - Setup, create, export
+  - MatchCommands cog - Generate matches, report results
+  - /tournament_setup - Auto-configure channels
+  - /tournament_new - Create new tournament
+  - /tournament_clear_roles - Remove all roles
+  - /tournament_export - Export to Excel
+  - /generate_matches - Create round-robin
+  - /report_winner - Report match result
+  - /tournament_results - View division results
+
+main.py
+  - Bot entry point
+  - Loads all modules
+  - Handles member joins
+  - Syncs commands
+
+
+====== COMMON MODIFICATIONS ======
+
+1. Add new hero:
+   config.py -> HEROES list
+   config.py -> HEROIC_ITEMS dict
+
+2. Change division ranges:
+   config.py -> DIVISIONS dict
+
+3. Customize registration steps:
+   registration_modals.py - Add/remove modal fields
+   views.py - Add/remove view classes
+   participant_flow.py - Add/remove selection steps
+
+4. Add admin command:
+   commands.py -> Create new method in TournamentCommands cog
+   Add @app_commands.command decorator
+   Add @app_commands.checks.has_permissions(administrator=True)
+
+5. Change database field:
+   database.py -> Modify SQL queries
+   Add migration in init_db() -> _run_migrations()
+
+6. Modify approval process:
+   approval_views.py -> ParticipantApprovalView.process_approval()
+
+7. Change channel auto-detection:
+   commands.py -> tournament_setup() search logic
+
+
+====== DEBUGGING ======
+
+Enable verbose logging:
+  import logging
+  logging.basicConfig(level=logging.DEBUG)
+  Add to main.py before bot.start()
+
+Check database:
+  sqlite3 tournament.db
+  .tables
+  SELECT * FROM participants;
+
+View bot permissions:
+  Discord -> Server Settings -> Integrations -> Bot -> Check scopes
+  Should have: applications.commands, bot
+  Should have permissions: Administrator (8)
+
+Test commands:
+  /test_setup - Shows current configuration
+  Check ephemeral responses (only visible to you)
+
+
+====== DEPLOYMENT ======
+
+Local:
+  python main.py
+
+Production (Linux/Mac):
+  nohup python main.py > bot.log 2>&1 &
+  ps aux | grep main.py
+
+Production (Windows):
+  Create scheduled task or use service wrapper
+  Or: python main.py (leave terminal open)
+
+Using systemd (Linux):
+  Create /etc/systemd/system/tournament-bot.service
+  systemctl start tournament-bot
+  systemctl enable tournament-bot (auto-start)
+
+
+====== DATA RETENTION ======
+
+Temporary (in-memory):
+  registration_data{} dict - Cleared after submission
+  Discord View timeouts - 5-15 minutes
+
+Permanent (database):
+  tournament.db - Never auto-deleted
+  Backup before major changes
+  Export data with /tournament_export
+
+
+====== RATE LIMITS ======
+
+Discord API limits:
+  1000 guild members per 10 seconds
+  5 role changes per 10 seconds per bot
+  100 channel edits per 10 minutes
+
+Bot handles:
+  Defers responses to avoid timeouts
+  Minimal DB queries per interaction
+  Caches guild info efficiently

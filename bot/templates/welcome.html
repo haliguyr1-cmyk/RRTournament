@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Rush Royale Tournament{% endblock %}
+
+{% block content %}
+<h1>🏆 Welcome to Rush Royale Tournament</h1>
+
+<div style="text-align: center; margin: 40px 0;">
+    <p style="font-size: 1.2em; color: #666; line-height: 1.8;">
+        Join the ultimate Rush Royale competitive experience!<br>
+        Compete against players from around the world in skill-based divisions.
+    </p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 40px 0;">
+    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 15px; color: white; text-align: center;">
+        <div style="font-size: 3em; margin-bottom: 10px;">⚔️</div>
+        <h3>Competitive Brackets</h3>
+        <p>Single-elimination tournament format with seeding based on crit damage</p>
+    </div>
+
+    <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 30px; border-radius: 15px; color: white; text-align: center;">
+        <div style="font-size: 3em; margin-bottom: 10px;">🎯</div>
+        <h3>Six Divisions</h3>
+        <p>Lightweight to Champion - fair competition at every skill level</p>
+    </div>
+
+    <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); padding: 30px; border-radius: 15px; color: white; text-align: center;">
+        <div style="font-size: 3em; margin-bottom: 10px;">🌍</div>
+        <h3>Global Communities</h3>
+        <p>Represent your community and compete for glory!</p>
+    </div>
+</div>
+
+<h2 style="text-align: center; margin: 40px 0 20px 0;">🏛️ Communities</h2>
+
+<div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 40px;">
+    <div class="community-badge community-ronin" style="font-size: 1.2em;">
+        🥷 Ronin Gaming
+    </div>
+    <div class="community-badge community-empires" style="font-size: 1.2em;">
+        🦁 Empires Gaming
+    </div>
+    <div class="community-badge community-stars" style="font-size: 1.2em;">
+        🌟 Shinning Stars
+    </div>
+</div>
+
+<h2 style="text-align: center; margin: 40px 0 20px 0;">🏅 Divisions</h2>
+
+<div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 30px;">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background: #667eea; color: white;">
+                <th style="padding: 12px; text-align: left;">Division</th>
+                <th style="padding: 12px; text-align: left;">Critical Damage Range</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="border-bottom: 1px solid #ddd;">
+                <td style="padding: 12px;">🪶 Lightweight</td>
+                <td style="padding: 12px;">1000 - 1999%</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #ddd;">
+                <td style="padding: 12px;">⚓ Cruiserweight</td>
+                <td style="padding: 12px;">2000 - 2999%</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #ddd;">
+                <td style="padding: 12px;">🥊 Middleweight</td>
+                <td style="padding: 12px;">3000 - 3999%</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #ddd;">
+                <td style="padding: 12px;">🏋️ Heavyweight</td>
+                <td style="padding: 12px;">4000 - 4999%</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #ddd;">
+                <td style="padding: 12px;">💪 Super Heavyweight</td>
+                <td style="padding: 12px;">5000 - 6499%</td>
+            </tr>
+            <tr>
+                <td style="padding: 12px;">👑 Champion</td>
+                <td style="padding: 12px;">6500%+</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div style="text-align: center; margin: 40px 0;">
+    <a href="/register" class="btn" style="font-size: 1.2em; padding: 15px 40px; text-decoration: none; display: inline-block;">
+        Register Now →
+    </a>
+</div>
+
+<h2 style="text-align: center; margin: 40px 0 20px 0;">📋 How It Works</h2>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+    <div style="border-left: 4px solid #667eea; padding-left: 20px;">
+        <h3 style="color: #667eea;">1. Register</h3>
+        <p>Fill out the registration form with your player details and loadout</p>
+    </div>
+    <div style="border-left: 4px solid #764ba2; padding-left: 20px;">
+        <h3 style="color: #764ba2;">2. Get Approved</h3>
+        <p>Tournament staff will review and approve your registration</p>
+    </div>
+    <div style="border-left: 4px solid #f5576c; padding-left: 20px;">
+        <h3 style="color: #f5576c;">3. Check Schedule</h3>
+        <p>View your match times and opponents in the schedule tab</p>
+    </div>
+    <div style="border-left: 4px solid #00f2fe; padding-left: 20px;">
+        <h3 style="color: #00f2fe;">4. Compete!</h3>
+        <p>Battle your way to the top and claim victory</p>
+    </div>
+</div>
+
+<div style="background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%); color: white; padding: 30px; border-radius: 15px; text-align: center; margin: 40px 0;">
+    <h2 style="color: white; margin-bottom: 15px;">🎮 Ready to Compete?</h2>
+    <p style="font-size: 1.1em; margin-bottom: 20px;">
+        Join hundreds of players in the most exciting Rush Royale tournament!
+    </p>
+    <a href="/register" class="btn" style="background: white; color: #19547b; text-decoration: none; display: inline-block;">
+        Start Registration
+    </a>
+</div>
+{% endblock %}

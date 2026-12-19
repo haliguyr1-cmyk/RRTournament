@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Divisions - Rush Royale Tournament{% endblock %}
+
+{% block content %}
+<h1>🎯 Tournament Divisions</h1>
+
+<div style="text-align: center; margin: 20px 0;">
+    <p style="color: #666;">View all registered participants by division</p>
+</div>
+
+<div id="divisionsContainer">
+    <div style="text-align: center; padding: 40px;">
+        <div style="font-size: 3em;">⏳</div>
+        <p>Loading divisions...</p>
+    </div>
+</div>
+
+<script>
+// TODO: Replace with your actual Discord server ID
+const GUILD_ID = '1234567890';  // ← CHANGE THIS to your server ID
+
+fetch(`/api/divisions?guild_id=${GUILD_ID}`)
+    .then(r => {
+        if (!r.ok) throw new Error('Failed to load divisions');
+        return r.json();
+    })
+    .then(data => {
+        let html = '';
+        
+        const hasData = Object.keys(data).length > 0;
+        
+        if (!hasData) {
+            html = `
+                <div style="text-align: center; padding: 40px; background: #f8f9fa; border-radius: 10px;">
+                    <div style="font-size: 3em; margin-bottom: 20px;">📋</div>
+                    <h2>No Divisions Yet</h2>
+                    <p>Divisions will appear here once participants register!</p>
+                    <a href="/register" class="btn" style="text-decoration: none; display: inline-block; margin-top: 20px;">
+                        Register Now
+                    </a>
+                </div>
+            `;
+        } else {
+            for (const [division, info] of Object.entries(data)) {
+                if (info.count === 0) continue;
+                
+                const emojis = {
+                    'Lightweight': '🪶',
+                    'Cruiserweight': '⚓',
+                    'Middleweight': '🥊',
+                    'Heavyweight': '🏋️',
+                    'Super Heavyweight': '💪',
+                    'Champion': '👑'
+                };
+                
+                html += `
+                    <div style="background: #f8f9fa; padding: 25px; border-radius: 15px; margin: 20px 0; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                        <h2 style="color: #667eea; margin-bottom: 15px;">
+                            ${emojis[division] || '🏆'} ${division} 
+                            <span style="color: #999; font-size: 0.8em;">(${info.count} player${info.count !== 1 ? 's' : ''})</span>
+                        </h2>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px; margin-top: 15px;">
+                `;
+                
+                info.participants.forEach(p => {
+                    const communityColors = {
+                        'Ronin Gaming': '#ff6b6b',
+                        'Empires Gaming': '#9b59b6',
+                        'Shinning Stars': '#ffd700',
+                        'Shining Stars': '#ffd700'
+                    };
+                    
+                    const communityEmojis = {
+                        'Ronin Gaming': '🥷',
+                        'Empires Gaming': '🦁',
+                        'Shinning Stars': '🌟',
+                        'Shining Stars': '🌟'
+                    };
+                    
+                    const color = communityColors[p.community] || '#667eea';
+                    const emoji = communityEmojis[p.community] || '⭐';
+                    
+                    html += `
+                        <div style="background: white; padding: 20px; border-radius: 10px; border-left: 4px solid ${color}; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                            <div style="font-size: 1.1em; font-weight: 600; color: #333; margin-bottom: 8px;">
+                                ${p.game_username}
+                            </div>
+                            <div style="color: #666; font-size: 0.9em;">
+                                <div style="margin: 5px 0;">💥 <strong>${p.crit_level}%</strong> Crit</div>
+                                <div style="margin: 5px 0;">${emoji} ${p.community}</div>
+                                <div style="margin: 5px 0;">🦸 ${p.hero} <span style="color: #999;">(Lv ${p.hero_level})</span></div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += `
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        document.getElementById('divisionsContainer').innerHTML = html;
+    })
+    .catch(err => {
+        document.getElementById('divisionsContainer').innerHTML = `
+            <div style="text-align: center; padding: 40px; background: #fff3cd; border-radius: 10px;">
+                <div style="font-size: 3em; margin-bottom: 20px;">⚠️</div>
+                <h2>Unable to Load Divisions</h2>
+                <p>Error: ${err.message}</p>
+            </div>
+        `;
+    });
+</script>
+{% endblock %}
