@@ -27,6 +27,7 @@ BRANCH = "main"
 REPO_FOLDER = "bot/"          # folder inside the repo that holds the bot
 BOT_FILE = "TournamentBot.py"
 RESTART_DELAY = 10            # seconds to wait before restarting after a stop
+REBOOT_EXIT_CODE = 42         # /bot-reboot exits with this: restart right away
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NEVER_OVERWRITE = {".env"}    # plus anything ending in .db (checked below)
@@ -41,7 +42,7 @@ def file_hash(path):
 
 
 def update_code():
-    """Download the repo zip and copy bot/ files here. Returns True on success."""
+    """Download the repo zip and copy bot/ files here. Returns the changed files."""
     url = f"https://codeload.github.com/{REPO}/zip/refs/heads/{BRANCH}"
     print(f"🔄 Checking GitHub for updates ({REPO}, {BRANCH})...")
     try:
@@ -49,7 +50,7 @@ def update_code():
             data = resp.read()
     except Exception as e:
         print(f"⚠️ Could not download updates ({e}). Starting with the code already here.")
-        return False
+        return []
 
     changed = []
     with zipfile.ZipFile(io.BytesIO(data)) as zf:
@@ -81,7 +82,7 @@ def update_code():
             print(f"   - {rel}")
     else:
         print("✅ Already up to date.")
-    return True
+    return changed
 
 
 def install_requirements():
@@ -109,14 +110,18 @@ def install_requirements():
 def main():
     os.chdir(HERE)
     while True:
-        update_code()
+        changed = update_code()
         install_requirements()
+        env = dict(os.environ, BOT_LAUNCHER="1", BOT_UPDATED_FILES=";".join(changed))
         print(f"🚀 Starting {BOT_FILE}...\n")
         try:
-            code = subprocess.call([sys.executable, BOT_FILE], cwd=HERE)
+            code = subprocess.call([sys.executable, BOT_FILE], cwd=HERE, env=env)
         except KeyboardInterrupt:
             print("\n👋 Stopped.")
             return
+        if code == REBOOT_EXIT_CODE:
+            print("\n🔄 Reboot requested from Discord. Updating and restarting now...")
+            continue
         print(f"\n⏹️ Bot stopped (exit code {code}). Updating and restarting in {RESTART_DELAY}s. Press Ctrl+C to quit.")
         try:
             time.sleep(RESTART_DELAY)
