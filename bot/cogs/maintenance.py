@@ -26,7 +26,7 @@ class Maintenance(commands.Cog):
     @app_commands.default_permissions(administrator=True)
     @app_commands.checks.has_permissions(administrator=True)
     @app_commands.guild_only()
-    async def bot_reboot(self, interaction: discord.Interaction):
+    async def reboot_command(self, interaction: discord.Interaction):
         if os.getenv("BOT_LAUNCHER") != "1":
             await interaction.response.send_message(
                 "❌ The bot wasn't started with `start_bot.bat`, so it can't restart itself. "
@@ -48,8 +48,8 @@ class Maintenance(commands.Cog):
         self.bot.exit_code = REBOOT_EXIT_CODE
         await self.bot.close()
 
-    @bot_reboot.error
-    async def bot_reboot_error(self, interaction: discord.Interaction, error: app_commands.AppCommandError):
+    @reboot_command.error
+    async def reboot_command_error(self, interaction: discord.Interaction, error: app_commands.AppCommandError):
         if isinstance(error, app_commands.MissingPermissions):
             msg = "❌ Only server admins can use this command."
         else:
