@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Schedule - Rush Royale Tournament{% endblock %}
+
+{% block content %}
+<h1>📅 Match Schedule</h1>
+
+<div style="margin: 20px 0; text-align: center;">
+    <select id="divisionFilter" style="padding: 10px 20px; border-radius: 8px;">
+        <option value="">All Divisions</option>
+        <option value="Lightweight">🪶 Lightweight</option>
+        <option value="Cruiserweight">⚓ Cruiserweight</option>
+        <option value="Middleweight">🥊 Middleweight</option>
+        <option value="Heavyweight">🏋️ Heavyweight</option>
+        <option value="Super Heavyweight">💪 Super Heavyweight</option>
+        <option value="Champion">👑 Champion</option>
+    </select>
+</div>
+
+<div id="scheduleContainer">Loading...</div>
+
+<script>
+const GUILD_ID = '1234567890';  // ← CHANGE THIS
+
+function loadSchedule() {
+    const division = document.getElementById('divisionFilter').value;
+    const url = division ? `/api/schedule?guild_id=${GUILD_ID}&division=${division}` : `/api/schedule?guild_id=${GUILD_ID}`;
+    
+    fetch(url)
+        .then(r => r.json())
+        .then(matches => {
+            if (matches.length === 0) {
+                document.getElementById('scheduleContainer').innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <h2>No Matches Scheduled</h2>
+                    </div>
+                `;
+                return;
+            }
+            
+            const upcoming = matches.filter(m => !m.completed);
+            const completed = matches.filter(m => m.completed);
+            
+            let html = '';
+            
+            if (upcoming.length > 0) {
+                html += '<h2>⏰ Upcoming</h2><table style="width: 100%;"><tr><th>Match</th><th>Players</th><th>Time</th></tr>';
+                upcoming.forEach(m => {
+                    html += `<tr><td>#${m.match_id}</td><td>${m.player1} vs ${m.player2}</td><td>${m.time}</td></tr>`;
+                });
+                html += '</table>';
+            }
+            
+            document.getElementById('scheduleContainer').innerHTML = html || '<p>No matches yet</p>';
+        });
+}
+
+loadSchedule();
+document.getElementById('divisionFilter').addEventListener('change', loadSchedule);
+</script>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Results{% endblock %}
+
+{% block content %}
+<h1>🏆 Tournament Results</h1>
+
+<div id="resultsContainer">Loading...</div>
+
+<script>
+const GUILD_ID = '1234567890';  // ← CHANGE THIS
+
+fetch(`/api/results?guild_id=${GUILD_ID}`)
+    .then(r => r.json())
+    .then(results => {
+        if (Object.keys(results).length === 0) {
+            document.getElementById('resultsContainer').innerHTML = '<h2>No results yet</h2>';
+            return;
+        }
+        
+        let html = '';
+        for (const [division, standings] of Object.entries(results)) {
+            html += `
+                <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 30px; border-radius: 15px; margin: 20px 0;">
+                    <h2>${division}</h2>
+                    <div>🥇 1st: ${standings.first}</div>
+                    <div>🥈 2nd: ${standings.second}</div>
+                    <div>🥉 3rd: ${standings.third.join(', ')}</div>
+                </div>
+            `;
+        }
+        
+        document.getElementById('resultsContainer').innerHTML = html;
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,13 @@
+# Secrets: never commit these
+.env
+*.env
+serviceAccountKey.json
+
+# Database (lives only on the PC running the bot)
+*.db
+*.db-journal
+
+# Python junk
+__pycache__/
+*.pyc
+.requirements_installed
