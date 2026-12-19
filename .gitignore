@@ -11,3 +11,4 @@ serviceAccountKey.json
 __pycache__/
 *.pyc
 .requirements_installed
+.reboot_notice.json

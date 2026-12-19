@@ -195,6 +195,7 @@ async def load_cogs():
         'cogs.moderation',         # was: division_roster_commands, fix_legendarity_command, manual_approve, role_events
         'cogs.webhooks',            # was: webhook_commands, webhook_listener
         'cogs.game_data',           # /export_game_data, /import_game_data
+        'cogs.maintenance',         # /bot-reboot (update from GitHub + restart)
         # pantheon_commands merged into cogs.admin
     ]
     
@@ -239,6 +240,9 @@ async def main():
 if __name__ == "__main__":
     try:
         asyncio.run(main())
+        # /bot-reboot sets exit_code so launcher.py updates and restarts right away
+        if getattr(bot, "exit_code", 0):
+            raise SystemExit(bot.exit_code)
     except KeyboardInterrupt:
         print("\n⚠️ Bot stopped by user (Ctrl+C)")
     except Exception as e:
